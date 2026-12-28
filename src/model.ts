@@ -170,7 +170,9 @@ export function auditLoad(load: Load, documents = load.documents) {
     }
   }
   const fee = field('Invoice', 'Fee', identity)
-  const billed = field('Invoice', 'Amount', parseDollars)
+  const amount = field('Invoice', 'Amount', parseDollars)
+  // Never include a foreign or unknown currency in the USD workbench total.
+  const billed = currency?.value.toUpperCase() === 'USD' ? amount : null
   const free = field('Contract', 'Free minutes', parseMinutes)
   const increment = field('Contract', 'Increment minutes', parseMinutes)
   const rate = field('Contract', 'Rate per increment', parseDollars)

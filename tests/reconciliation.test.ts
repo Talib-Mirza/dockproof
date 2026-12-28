@@ -20,6 +20,7 @@ test('wrong currency, carrier or dock blocks a decision and identifies the offen
   for (const [source, before, after] of changes) {
     const result = edited(source, before, after)
     assert.equal(result.status, 'hold')
+    if (after === 'CAD') assert.equal(result.billed, null)
     assert.equal(result.rated, null)
     assert.equal(simulateDock(result, 30), null)
     assert.ok(result.issues.some(i => i.citations.some(c => c.source === source && c.text.includes(after))))
